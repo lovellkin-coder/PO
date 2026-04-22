@@ -117,7 +117,7 @@
     border-radius: 8px;
     padding: 24px;
   }
-  .card + .card { margin-top: 16px; }
+
   .card-label {
     font-size: 11px;
     font-weight: 700;
@@ -498,7 +498,7 @@
         <div class="sys-item">발주요청 알림 발송 (영업)</div>
         <div class="sys-item">승인 / 수정요청 버튼 제공</div>
         <div class="sys-item">발주서 PDF 생성 후 메일 발송</div>
-        <div class="sys-item">CRM 연동 자동 트리거</div>
+        <div class="sys-item">CRM 수동 입력 (영업 직접)</div>
         <div class="sys-access">→ 영업 메일에서 처리 (포탈 불필요)</div>
       </div>
       <div class="sys-card gray">
@@ -511,13 +511,12 @@
         <div class="sys-access">→ 영업 접근 (VDI, 이력 조회 전용)</div>
       </div>
       <div class="sys-card blue">
-        <div class="sys-card-label">자동 연동</div>
+        <div class="sys-card-label">수동 입력</div>
         <div class="sys-card-title">CRM (SAP Sales Cloud)</div>
-        <div class="sys-item">견적 단계 자동 생성</div>
-        <div class="sys-item">기회·리드 연결</div>
-        <div class="sys-item">영업 최종 확인 후 판매오더</div>
+        <div class="sys-item">영업이 기회·리드 직접 입력</div>
+        <div class="sys-item">판매오더 생성</div>
         <div class="sys-item">ERP 연동</div>
-        <div class="sys-access">→ 승인 즉시 자동 연동</div>
+        <div class="sys-access">→ 영업이 PDF 확인 후 직접 처리</div>
       </div>
     </div>
 
@@ -531,10 +530,7 @@
         <span style="color:var(--text-faint);font-size:16px;">→</span>
         <span style="font-size:13px;padding:8px 14px;background:var(--teal-bg);color:var(--teal);border-radius:6px;font-weight:500;border:1px solid #5DCAA5;">메일 내 승인 클릭</span>
         <span style="color:var(--text-faint);font-size:16px;">→</span>
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          <span style="font-size:12px;padding:6px 12px;background:var(--accent-bg);color:var(--accent);border-radius:6px;border:1px solid #85B7EB;">CRM 자동 연동 (견적 생성)</span>
-          <span style="font-size:12px;padding:6px 12px;background:var(--teal-bg);color:var(--teal);border-radius:6px;border:1px solid #5DCAA5;">발주서 PDF 메일 발송</span>
-        </div>
+        <span style="font-size:12px;padding:6px 12px;background:var(--teal-bg);color:var(--teal);border-radius:6px;border:1px solid #5DCAA5;">발주서 PDF 메일 발송</span>
       </div>
       <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted);">
         수정요청 시: 영업 메일 내 수정요청 버튼 → 파트너사 포탈에서 직접 수정 후 재제출 → 위 흐름 반복
@@ -549,12 +545,10 @@
 <section id="sec-flow" class="section">
   <div class="section-inner">
     <div class="sec-title">프로세스 흐름</div>
-    <div class="sec-desc">파트너사 → 영업 → CRM 3개 스윔레인 기준 전체 발주 흐름</div>
-    <div class="card" style="padding:20px;">
-      <div class="process-wrap">
-        <svg class="swimlane-svg" viewBox="0 0 680 1160" role="img">
+    <div class="sec-desc">파트너사 → 영업 2개 스윔레인 기준 전체 발주 흐름 (CRM 연동 없음, 승인 후 수정 플로우 포함)</div>
+      <div style="overflow-x:auto;">
+        <svg viewBox="0 0 920 360" style="width:100%;min-width:720px;display:block;" role="img">
           <title>디지털존 웹발주 프로세스 흐름도</title>
-          <desc>파트너사, 영업담당자, CRM 3개 스윔레인 발주 프로세스</desc>
           <defs>
             <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -562,128 +556,89 @@
           </defs>
 
           <!-- 레인 배경 -->
-          <rect x="8"   y="8" width="207" height="1144" rx="8" fill="#F5F3EE" stroke="#D8D5CE" stroke-width="0.5"/>
-          <rect x="223" y="8" width="220" height="1144" rx="8" fill="#F5F3EE" stroke="#D8D5CE" stroke-width="0.5"/>
-          <rect x="453" y="8" width="219" height="1144" rx="8" fill="#F5F3EE" stroke="#D8D5CE" stroke-width="0.5"/>
+          <rect x="4"   y="4"   width="912" height="138" rx="8" fill="#F2F0FC" stroke="#C8C4F0" stroke-width="0.8"/>
+          <rect x="4"   y="148" width="912" height="138" rx="8" fill="#EEF9F4" stroke="#A8DFC8" stroke-width="0.8"/>
 
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#18171599" x="111" y="32" text-anchor="middle">파트너사</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#18171599" x="333" y="32" text-anchor="middle">영업 담당자</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#18171599" x="562" y="32" text-anchor="middle">CRM</text>
+          <!-- 레인 레이블 -->
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#7F77DD" x="14" y="73" dominant-baseline="central">파트너사</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#1D9E75" x="14" y="217" dominant-baseline="central">영업담당자</text>
 
-          <!-- STEP 박스 공통: c-purple=파트너, c-teal=영업, c-blue=CRM, c-coral=수정루프 -->
-          <!-- 1. 파트너 포탈 가입 -->
-          <rect x="18" y="52" width="187" height="56" rx="6" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#3C3489" x="111" y="73" text-anchor="middle" dominant-baseline="central">파트너 포탈 가입</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="111" y="93" text-anchor="middle" dominant-baseline="central">최초 1회</text>
-          <line x1="111" y1="108" x2="111" y2="128" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- ────── 파트너사 레인 ────── -->
+          <!-- P1: 포탈 가입 -->
+          <rect x="78" y="33" width="110" height="82" rx="7" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="133" y="65" text-anchor="middle" dominant-baseline="central">포탈 가입</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="133" y="87" text-anchor="middle" dominant-baseline="central">최초 1회</text>
 
-          <!-- 2. 발주요청서 작성 -->
-          <rect x="18" y="130" width="187" height="56" rx="6" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#3C3489" x="111" y="151" text-anchor="middle" dominant-baseline="central">발주요청서 작성</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="111" y="171" text-anchor="middle" dominant-baseline="central">포탈에서 직접 입력</text>
-          <line x1="111" y1="186" x2="111" y2="206" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- P2: 발주요청서 작성 -->
+          <rect x="228" y="33" width="110" height="82" rx="7" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="283" y="60" text-anchor="middle" dominant-baseline="central">발주요청서</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="283" y="76" text-anchor="middle" dominant-baseline="central">작성</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="283" y="96" text-anchor="middle" dominant-baseline="central">포탈 직접 입력</text>
 
-          <!-- 3. 발주요청 제출 -->
-          <rect x="18" y="208" width="187" height="56" rx="6" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#3C3489" x="111" y="229" text-anchor="middle" dominant-baseline="central">발주요청 제출</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="111" y="249" text-anchor="middle" dominant-baseline="central">영업에게 메일 발송</text>
-          <line x1="205" y1="236" x2="221" y2="236" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- P3: 발주 제출 -->
+          <rect x="378" y="33" width="110" height="82" rx="7" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="433" y="60" text-anchor="middle" dominant-baseline="central">발주요청</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="433" y="76" text-anchor="middle" dominant-baseline="central">제출</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#7F77DD" x="433" y="96" text-anchor="middle" dominant-baseline="central">알림 메일 발송</text>
 
-          <!-- 4. 발주요청 메일 수신 -->
-          <rect x="233" y="208" width="200" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="333" y="229" text-anchor="middle" dominant-baseline="central">발주요청 메일 수신</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="333" y="249" text-anchor="middle" dominant-baseline="central">내용 검토</text>
-          <line x1="333" y1="264" x2="333" y2="290" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- P4: 수정요청 알림 -->
+          <rect x="528" y="33" width="118" height="82" rx="7" fill="#FAECE7" stroke="#F0997B" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#712B13" x="587" y="60" text-anchor="middle" dominant-baseline="central">수정요청</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#712B13" x="587" y="76" text-anchor="middle" dominant-baseline="central">알림 수신</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#D85A30" x="587" y="96" text-anchor="middle" dominant-baseline="central">수정 후 재제출</text>
 
-          <!-- 판단 다이아몬드 -->
-          <polygon points="333,290 399,312 333,334 267,312" fill="#FAFAF7" stroke="#B0ADA6" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="500" fill="#18171599" x="333" y="307" text-anchor="middle" dominant-baseline="central">승인?</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#9A9790" x="333" y="323" text-anchor="middle" dominant-baseline="central">수정요청?</text>
+          <!-- P5: 승인 알림 수신 -->
+          <rect x="778" y="33" width="122" height="82" rx="7" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="839" y="60" text-anchor="middle" dominant-baseline="central">승인 알림</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="839" y="76" text-anchor="middle" dominant-baseline="central">수신</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="839" y="96" text-anchor="middle" dominant-baseline="central">이력 조회 가능</text>
 
-          <!-- 수정요청 분기 -->
-          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#D85A30" x="243" y="304" text-anchor="middle">수정요청</text>
-          <path d="M267 312 L205 312" fill="none" stroke="#D85A30" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- ────── 영업담당자 레인 ────── -->
+          <!-- S1: 메일 수신·검토 — 비밀번호 인증으로 수정 -->
+          <rect x="378" y="177" width="110" height="82" rx="7" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="433" y="204" text-anchor="middle" dominant-baseline="central">메일 수신</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="433" y="220" text-anchor="middle" dominant-baseline="central">· 검토</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="433" y="240" text-anchor="middle" dominant-baseline="central">비밀번호 인증</text>
 
-          <!-- 5a. 수정요청 알림 수신 -->
-          <rect x="18" y="290" width="187" height="56" rx="6" fill="#FAECE7" stroke="#F0997B" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#712B13" x="111" y="311" text-anchor="middle" dominant-baseline="central">수정요청 알림 수신</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#D85A30" x="111" y="331" text-anchor="middle" dominant-baseline="central">사유 확인</text>
-          <line x1="111" y1="346" x2="111" y2="366" stroke="#D85A30" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- S2: 판단 다이아몬드 -->
+          <polygon points="587,177 643,218 587,259 531,218" fill="#FAFAF7" stroke="#B0ADA6" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="700" fill="#444441" x="587" y="211" text-anchor="middle" dominant-baseline="central">승인?</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#9A9790" x="587" y="228" text-anchor="middle" dominant-baseline="central">수정요청?</text>
 
-          <!-- 5b. 포탈에서 직접 수정 -->
-          <rect x="18" y="368" width="187" height="56" rx="6" fill="#FAECE7" stroke="#F0997B" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#712B13" x="111" y="389" text-anchor="middle" dominant-baseline="central">포탈에서 직접 수정</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#D85A30" x="111" y="409" text-anchor="middle" dominant-baseline="central">수정 후 재제출</text>
-          <path d="M111 424 L111 444 L28 444 L28 236 L18 236" fill="none" stroke="#D85A30" stroke-width="0.5" stroke-dasharray="5 3" marker-end="url(#arr2)"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#D85A30" x="38" y="380" text-anchor="start">재제출</text>
+          <!-- S3: 승인 처리 -->
+          <rect x="663" y="177" width="110" height="82" rx="7" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="718" y="204" text-anchor="middle" dominant-baseline="central">승인 처리</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="718" y="224" text-anchor="middle" dominant-baseline="central">파트너사 알림</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="718" y="238" text-anchor="middle" dominant-baseline="central">발송</text>
 
-          <!-- 승인 분기 -->
-          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#1D9E75" x="350" y="358" text-anchor="start">승인</text>
-          <line x1="333" y1="334" x2="333" y2="464" stroke="#1D9E75" stroke-width="1" marker-end="url(#arr2)"/>
+          <!-- S4: PDF 생성·발송 -->
+          <rect x="793" y="177" width="118" height="82" rx="7" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="852" y="200" text-anchor="middle" dominant-baseline="central">PDF 생성</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="700" fill="#085041" x="852" y="216" text-anchor="middle" dominant-baseline="central">· 메일 발송</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="852" y="238" text-anchor="middle" dominant-baseline="central">영업에게만</text>
 
-          <!-- 5. 발주 승인 처리 -->
-          <rect x="233" y="466" width="200" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="333" y="487" text-anchor="middle" dominant-baseline="central">발주 승인 처리</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="333" y="507" text-anchor="middle" dominant-baseline="central">파트너사 승인 메일 발송</text>
-          <path d="M233 494 L205 494" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr2)"/>
+          <!-- ────── 화살표 ────── -->
+          <line x1="188" y1="74" x2="226" y2="74" stroke="#9A9790" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <line x1="338" y1="74" x2="376" y2="74" stroke="#9A9790" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <line x1="433" y1="115" x2="433" y2="175" stroke="#9A9790" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <line x1="488" y1="218" x2="529" y2="218" stroke="#9A9790" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#D85A30" x="587" y="168" text-anchor="middle">수정요청</text>
+          <line x1="587" y1="177" x2="587" y2="117" stroke="#D85A30" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#D85A30" x="492" y="22" text-anchor="middle">재제출</text>
+          <path d="M528 74 L488 74" fill="none" stroke="#D85A30" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr2)"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="10" fill="#1D9E75" x="654" y="210" text-anchor="middle">승인</text>
+          <line x1="643" y1="218" x2="661" y2="218" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <line x1="773" y1="218" x2="791" y2="218" stroke="#9A9790" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <path d="M778 194 L760 194 L760 115 L778 115" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr2)"/>
 
-          <!-- 파트너사 승인 알림 -->
-          <rect x="18" y="472" width="187" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="111" y="493" text-anchor="middle" dominant-baseline="central">승인 알림 수신</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="111" y="513" text-anchor="middle" dominant-baseline="central">이력 조회 가능</text>
-          <line x1="333" y1="522" x2="333" y2="542" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 6. 발주서 PDF 생성 -->
-          <rect x="233" y="544" width="200" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="333" y="565" text-anchor="middle" dominant-baseline="central">발주서 PDF 생성</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="333" y="585" text-anchor="middle" dominant-baseline="central">영업·리스크팀 메일 발송</text>
-          <line x1="433" y1="572" x2="451" y2="572" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-          <line x1="333" y1="600" x2="333" y2="620" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 7. 발주서 PDF 수신 -->
-          <rect x="233" y="622" width="200" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="333" y="643" text-anchor="middle" dominant-baseline="central">발주서 PDF 수신</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="333" y="663" text-anchor="middle" dominant-baseline="central">메일 내 PDF 다운로드</text>
-
-          <!-- CRM 레인 -->
-          <!-- 8. CRM 자동 연동 -->
-          <rect x="463" y="544" width="199" height="56" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#0C447C" x="562" y="565" text-anchor="middle" dominant-baseline="central">CRM 자동 연동</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#185FA5" x="562" y="585" text-anchor="middle" dominant-baseline="central">견적 단계로 생성</text>
-          <line x1="562" y1="600" x2="562" y2="620" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 9. 기회·리드 연결 -->
-          <rect x="463" y="622" width="199" height="56" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#0C447C" x="562" y="643" text-anchor="middle" dominant-baseline="central">기회·리드 연결</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#185FA5" x="562" y="663" text-anchor="middle" dominant-baseline="central">기존 견적에 매핑</text>
-          <line x1="562" y1="678" x2="562" y2="698" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 10. 영업 최종 확인 (CRM 레인) -->
-          <rect x="463" y="700" width="199" height="56" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#085041" x="562" y="721" text-anchor="middle" dominant-baseline="central">영업 최종 확인</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#1D9E75" x="562" y="741" text-anchor="middle" dominant-baseline="central">누락·오류 확인</text>
-          <line x1="562" y1="756" x2="562" y2="776" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 11. 판매오더 생성 -->
-          <rect x="463" y="778" width="199" height="56" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#0C447C" x="562" y="799" text-anchor="middle" dominant-baseline="central">판매오더 생성</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#185FA5" x="562" y="819" text-anchor="middle" dominant-baseline="central">CRM 내 오더 확정</text>
-          <line x1="562" y1="834" x2="562" y2="854" stroke="#9A9790" stroke-width="1" marker-end="url(#arr2)"/>
-
-          <!-- 12. CRM → ERP 연동 -->
-          <rect x="463" y="856" width="199" height="56" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="13" font-weight="500" fill="#0C447C" x="562" y="877" text-anchor="middle" dominant-baseline="central">CRM → ERP 연동</text>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#185FA5" x="562" y="897" text-anchor="middle" dominant-baseline="central">리스크관리팀 확인</text>
-
-          <!-- 범례 -->
-          <rect x="18"  y="970" width="9" height="9" rx="2" fill="#CECBF6"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#9A9790" x="31" y="979">파트너사</text>
-          <rect x="88"  y="970" width="9" height="9" rx="2" fill="#9FE1CB"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#9A9790" x="101" y="979">영업</text>
-          <rect x="136" y="970" width="9" height="9" rx="2" fill="#B5D4F4"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#9A9790" x="149" y="979">CRM</text>
-          <rect x="192" y="970" width="9" height="9" rx="2" fill="#F5C4B3"/>
-          <text font-family="'Noto Sans KR', sans-serif" font-size="11" fill="#9A9790" x="205" y="979">수정 플로우</text>
+          <!-- ────── 범례 (y=308으로 내려서 겹침 해소) ────── -->
+          <rect x="78"  y="308" width="11" height="11" rx="2" fill="#CECBF6"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="500" fill="#6B6864" x="93" y="319" dominant-baseline="central">파트너사</text>
+          <rect x="178" y="308" width="11" height="11" rx="2" fill="#9FE1CB"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="500" fill="#6B6864" x="193" y="319" dominant-baseline="central">영업</text>
+          <rect x="233" y="308" width="11" height="11" rx="2" fill="#F5C4B3"/>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="500" fill="#6B6864" x="248" y="319" dominant-baseline="central">수정 플로우</text>
+          <text font-family="'Noto Sans KR', sans-serif" font-size="12" font-weight="500" fill="#9A9790" x="352" y="319" dominant-baseline="central">※ PDF 확인 후 영업이 CRM에 기회·리드 직접 입력</text>
         </svg>
       </div>
     </div>
@@ -824,10 +779,7 @@
               </div>
               <div style="display:grid;grid-template-columns:76px 1fr;gap:8px 10px;align-items:center;font-size:12px;">
                 <span style="color:var(--text-muted);font-weight:600;">사업자번호</span>
-                <div style="display:flex;gap:6px;">
-                  <input id="f-brn" disabled style="flex:1;font-family:var(--mono);font-size:12px;padding:7px 9px;background:#ECEAE5;border:1px solid var(--border);border-radius:5px;color:var(--text-muted);cursor:not-allowed;min-width:0;box-sizing:border-box;">
-                  <button disabled style="padding:7px 14px;font-size:12px;background:transparent;border:none;visibility:hidden;">조회</button>
-                </div>
+                <input id="f-brn" disabled style="flex:1;font-family:var(--mono);font-size:12px;padding:7px 9px;background:#ECEAE5;border:1px solid var(--border);border-radius:5px;color:var(--text-muted);cursor:not-allowed;min-width:0;box-sizing:border-box;width:100%;">
                 <span style="color:var(--text-muted);font-weight:600;">회사명</span>
                 <input id="f-bname" disabled style="width:100%;font-family:var(--sans);font-size:12px;padding:7px 9px;background:#ECEAE5;border:1px solid var(--border);border-radius:5px;color:var(--text-muted);cursor:not-allowed;box-sizing:border-box;">
                 <span style="color:var(--text-muted);font-weight:600;">주소</span>
@@ -1211,13 +1163,13 @@
               </div>
             </div>
             <div class="mail-action-bar">
-              <div class="mail-action-desc">승인 시 CRM 자동 연동 및 발주서 PDF 메일이 자동 발송됩니다.</div>
+              <div class="mail-action-desc">승인 시 발주서 PDF가 자동 생성되어 영업 담당자에게 메일로 발송됩니다.</div>
               <button class="btn btn-success" onclick="mailApprove()">✓ 승인</button>
               <button class="btn btn-danger" onclick="mailRevision()">수정요청</button>
             </div>
             <div id="mail-result" style="display:none;padding:14px 20px;background:var(--green-bg);border-top:1px solid #A8DABC;">
               <div style="font-size:13px;font-weight:600;color:var(--green);">✓ 승인 처리 완료</div>
-              <div style="font-size:12px;color:var(--teal);margin-top:3px;">CRM 연동 완료 · 발주서 PDF가 영업 및 리스크관리팀에 발송되었습니다.</div>
+              <div style="font-size:12px;color:var(--teal);margin-top:3px;">발주서 PDF가 영업 담당자에게 발송되었습니다.</div>
             </div>
           </div>
         </div>
@@ -1350,7 +1302,7 @@
                   <li><span class="tl-dot amber"></span><div class="tl-content">어드민 검토 중<div class="tl-time">2025-04-17 10:15</div></div></li>
                 </ul>
                 <div style="margin-top:12px;padding:10px 12px;background:var(--accent-bg);border:1px solid #B5D4F4;border-radius:6px;font-size:11px;color:#185FA5;">
-                  승인 시 CRM 자동 연동 및 발주서 PDF가 자동 생성됩니다.
+                  승인 시 발주서 PDF가 자동 생성되어 영업 담당자에게 메일 발송됩니다.
                 </div>
               </div>
             </div>
@@ -1377,7 +1329,7 @@
             </div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>발주번호</th><th>파트너사</th><th>벤더사</th><th>품목</th><th>금액</th><th>상태</th><th>CRM 연동</th><th>PDF</th><th>처리일</th></tr></thead>
+                <thead><tr><th>발주번호</th><th>파트너사</th><th>벤더사</th><th>품목</th><th>금액</th><th>상태</th><th>수정이력</th><th>PDF</th><th>처리일</th></tr></thead>
                 <tbody>
                   <tr><td class="td-mono">WO-2025-0043</td><td>㈜테크파트너</td><td>Sophos</td><td>Intercept X Advanced</td><td class="td-mono">2,400,000</td><td><span class="badge badge-pending">검토중</span></td><td><span style="font-size:11px;color:var(--text-faint)">대기</span></td><td>—</td><td class="td-mono">—</td></tr>
                   <tr><td class="td-mono">WO-2025-0042</td><td>㈜파트너사</td><td>Nutanix</td><td>Cloud Platform AOS</td><td class="td-mono">12,500,000</td><td><span class="badge badge-revision">수정요청</span></td><td><span style="font-size:11px;color:var(--text-faint)">대기</span></td><td>—</td><td class="td-mono">—</td></tr>
@@ -1440,7 +1392,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
             <div>
               <div style="font-size:14px;font-weight:700;">발주서 PDF 미리보기</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">영업 승인 직후 자동 생성 · 영업담당자 및 리스크관리팀에 메일 발송</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">영업 승인 직후 자동 생성 · 영업 담당자에게만 메일 발송</div>
             </div>
             <div style="display:flex;gap:8px;">
               <button class="btn btn-secondary" style="font-size:12px;" onclick="showToast('PDF 다운로드 시작')">PDF 다운로드</button>
@@ -2092,7 +2044,7 @@
   function mailApprove() {
     document.getElementById('mail-result').style.display = 'block';
     document.getElementById('mail-revision-area').style.display = 'none';
-    showToast('✓ 승인 완료 — CRM 연동 및 발주서 PDF 자동 생성·메일 발송');
+    showToast('✓ 승인 완료 — 발주서 PDF 자동 생성 · 영업 담당자에게 메일 발송');
   }
   function mailRevision() {
     if (!revisionMode) {
@@ -2120,7 +2072,7 @@
   function closeAdminDetail() { document.getElementById('admin-detail-panel').classList.remove('open'); }
   function adminApprove() {
     closeAdminDetail();
-    showToast('✓ 승인 처리 완료 — CRM 자동 연동, 발주서 PDF 생성 및 메일 발송 완료');
+    showToast('✓ 승인 처리 완료 — 발주서 PDF 생성 · 영업 담당자 메일 발송 완료');
   }
   function adminRequestRevision() {
     const reason = document.getElementById('adm-revision-reason').value.trim();
